@@ -40,7 +40,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 77px; }
 body {
   margin: 0;
   background: var(--cream-soft);
@@ -190,8 +190,7 @@ h3 { margin-bottom: 10px; font-size: 20px; }
 .aos.visible { opacity: 1; transform: translateY(0); }
 .hope-hero { padding: 64px 0 54px; background: var(--cream); text-align: center; }
 .hope-hero h1 { margin-inline: auto; color: var(--sage); }
-.hope-hero h2 { font-size: clamp(24px, 3vw, 34px); color: var(--sage); margin-bottom: 32px; }
-.hope-hero p { font-size: 18px; line-height: 1.9; }
+.hope-hero p { margin-bottom: 0; font-size: 18px; line-height: 1.9; }
 .hope-reflection { background: var(--cream-soft); }
 .hope-reflection .section-heading h2 { font-family: "Amatic SC", cursive; font-size: clamp(42px, 6vw, 64px); }
 .reflection-list { list-style: none; padding: 0; margin: 0; counter-reset: reflection; display: grid; gap: 16px; }
@@ -205,7 +204,6 @@ h3 { margin-bottom: 10px; font-size: 20px; }
 @media (max-width: 700px) {
   .hope-hero { padding: 36px 0; }
   .hope-hero p { font-size: 16px; }
-  .hope-hero h2 { margin-bottom: 24px; }
   .reflection-list { gap: 12px; }
   .reflection-list li { padding: 16px 58px 16px 16px; }
   .reflection-list li::before { top: 16px; right: 14px; width: 30px; height: 30px; }
@@ -219,6 +217,9 @@ h3 { margin-bottom: 10px; font-size: 20px; }
 @media (max-width: 1000px) {
   .desktop-nav, .header-actions > .button { display: none; }
   .menu-toggle { display: block; }
+  /* Keep the direct contact shortcut beside the menu, clear of page content. */
+  .whatsapp-float { top: 16px; bottom: auto; left: 74px; width: 44px; height: 44px; z-index: 101; box-shadow: none; }
+  .whatsapp-float svg { width: 24px; height: 24px; }
   .mobile-nav { position: fixed; inset: 76px 0 auto; max-height: calc(100vh - 76px); padding: 18px 20px 24px; overflow-y: auto; border-bottom: 1px solid var(--border); background: var(--cream-soft); }
   .mobile-nav.open { display: grid; gap: 4px; }
   .mobile-nav a { padding: 11px 8px; border-bottom: 1px solid var(--border); font-weight: 600; }
@@ -252,7 +253,7 @@ h3 { margin-bottom: 10px; font-size: 20px; }
   .cta-inner, .footer-bottom { align-items: flex-start; flex-direction: column; }
   .cta-actions, .hero-actions { width: 100%; }
   .hero-actions .button, .cta-actions .button { flex: 1 1 100%; }
-  .whatsapp-float { bottom: 16px; left: 16px; width: 52px; height: 52px; }
+  .whatsapp-float { left: 69px; }
   .site-footer { padding: 14px 0 12px; }
   .footer-grid { gap: 4px; padding-bottom: 8px; }
   .footer-grid > div:nth-child(2) { display: none; }

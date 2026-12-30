@@ -38,12 +38,29 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 const contactForm = document.querySelector("[data-contact-form]");
 const formSuccess = document.querySelector("[data-form-success]");
 if (contactForm && formSuccess) {
+  const fallback = contactForm.querySelector("[data-form-fallback]");
+  const draftButton = contactForm.querySelector("[data-email-draft]");
+  draftButton?.addEventListener("click", () => {
+    if (!contactForm.reportValidity()) return;
+    const fields = contactForm.elements;
+    const subject = fields.interest.selectedOptions[0].textContent;
+    const body = [
+      fields.namedItem("name").value,
+      fields.phone.value,
+      fields.email.value,
+      "",
+      fields.message.value
+    ].join("\r\n");
+    const recipient = document.querySelector('.contact-link[href^="mailto:"]').href;
+    window.location.href = `${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const submitButton = contactForm.querySelector('button[type="submit"]');
     const originalText = submitButton.textContent;
     submitButton.disabled = true;
-    submitButton.textContent = "שולחת...";
+    if (fallback) fallback.hidden = true;
+    submitButton.textContent = "הפנייה נשלחת...";
     try {
       const body = new URLSearchParams(new FormData(contactForm));
       const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
@@ -54,8 +71,10 @@ if (contactForm && formSuccess) {
     } catch {
       submitButton.disabled = false;
       submitButton.textContent = originalText;
-      const whatsappUrl = contactForm.dataset.whatsapp;
-      if (whatsappUrl) window.location.href = whatsappUrl;
+      if (fallback) {
+        fallback.hidden = false;
+        fallback.focus();
+      }
     }
   });
 }
